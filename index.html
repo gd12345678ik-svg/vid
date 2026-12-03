@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Видео</title>
+</head>
+<body style="margin:0; background:#000; color:#fff; font-family:sans-serif; overflow:hidden;">
+
+  <div id="start" style="position:fixed; inset:0; background:#111; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:999; text-align:center; padding:20px;">
+    <p style="font-size:18px; margin-bottom:20px;">Нажмите кнопку для просмотра</p>
+    <button onclick="playVid()" style="padding:15px 30px; font-size:18px; background:#e50914; color:#fff; border:none; border-radius:8px; font-weight:bold;">Открыть видео</button>
+  </div>
+
+  <video id="v" src="video.mp4" playsinline preload="auto" style="width:100vw; height:100vh; object-fit:contain; pointer-events:none;"></video>
+
+  <div id="lock" style="position:fixed; inset:0; background:#000; display:none; flex-direction:column; align-items:center; justify-content:center; z-index:1000; text-align:center; padding:20px;">
+    <h2 style="color:#ff4d4d; margin-bottom:10px;">Введите пароль для выхода</h2>
+    <input id="p" type="text" placeholder="Пароль" style="padding:12px; font-size:16px; margin:15px 0; text-align:center; border-radius:6px; border:1px solid #555; background:#222; color:#fff;">
+    <button onclick="unlock()" style="padding:12px 25px; font-size:16px; background:#e50914; color:#fff; border:none; border-radius:6px; font-weight:bold;">Разблокировать</button>
+    <p id="err" style="color:#ff4d4d; display:none; margin-top:10px;">Неверный пароль</p>
+  </div>
+
+<script>
+  const v = document.getElementById('v');
+  const start = document.getElementById('start');
+  const lock = document.getElementById('lock');
+
+  function playVid() {
+    start.style.display = 'none';
+    v.muted = false;
+    v.volume = 1.0;
+    v.play();
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(()=>{});
+    }
+  }
+
+  setInterval(() => {
+    if (!v.ended && start.style.display === 'none') {
+      if (v.paused) v.play();
+      v.muted = false;
+      v.volume = 1.0;
+    }
+  }, 200);
+
+  v.onended = () => { lock.style.display = 'flex'; };
+
+  function unlock() {
+    if (document.getElementById('p').value === 'tvoidanni') {
+      window.location.href = 'https://google.com';
+    } else {
+      document.getElementById('err').style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>
